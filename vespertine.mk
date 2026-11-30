@@ -18,7 +18,7 @@ build:
 		-DENABLE_THREADS=OFF -DENABLE_LTO=OFF -DENABLE_LUA=OFF \
 		-DENABLE_ZLIB=OFF -DENABLE_LIBZFS=OFF -DENABLE_WORDEXP=OFF \
 		-DHAVE_MALLOC_USABLE_SIZE=OFF \
-        -DDEFAULT_STRUCTURE=OS:Kernel:Version:CPU:Uptime
+        -DDEFAULT_STRUCTURE=OS:Kernel:Version:CPU:Uptime:Packages:Memory
 	cmake --build "$(BUILD)" --target fastfetch
 
 include ../recipes/application.mk

@@ -164,7 +164,7 @@ foreach(FF_MODULE_DIR ${FF_MODULE_SRC_DIRS})
 endforeach()
 unset(FF_MODULE_SRC_DIRS)
 
-set(VESPERTINE_MODULES version os kernel cpu uptime)
+set(VESPERTINE_MODULES version os kernel cpu uptime packages memory)
 foreach(FF_MODULE_DIR ${FF_MODULE_DIRS})
     string(TOUPPER "${FF_MODULE_DIR}" FF_MODULE_UPPER)
     option(MODULE_DISABLE_${FF_MODULE_UPPER} "Disable module ${FF_MODULE_DIR}" OFF)
@@ -1398,6 +1398,8 @@ elseif(VESPERTINE)
         src/detection/libc/libc_nosupport.c
         src/detection/cpu/cpu_vespertine.c
         src/detection/uptime/uptime_vespertine.c
+        src/detection/packages/packages_vespertine.c
+        src/detection/memory/memory_vespertine.c
     )
 elseif(GNU)
     list(APPEND LIBFASTFETCH_SRC
