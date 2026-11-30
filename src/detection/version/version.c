@@ -37,6 +37,8 @@
 
 #if defined(__ANDROID__)
     #define FF_SYSNAME "Android"
+#elif defined(__vespertine__)
+    #define FF_SYSNAME "Vespertine"
 #elif defined(__linux__)
     #define FF_SYSNAME "Linux"
 #elif defined(__DragonFly__) // We define `__FreeBSD__` on DragonFly BSD for simplification

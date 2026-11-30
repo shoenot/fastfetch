@@ -42,6 +42,9 @@ elseif("${CMAKE_SYSTEM_NAME}" STREQUAL "Haiku")
     set(Haiku TRUE CACHE BOOL "..." FORCE)
 elseif("${CMAKE_SYSTEM_NAME}" STREQUAL "GNU")
     set(GNU TRUE CACHE BOOL "..." FORCE)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Vespertine")
+    set(VESPERTINE TRUE)
+    add_compile_definitions(__vespertine__)
 elseif(NOT APPLE AND NOT WIN32)
     message(FATAL_ERROR "Unsupported platform: ${CMAKE_SYSTEM_NAME}")
 endif()
@@ -161,9 +164,13 @@ foreach(FF_MODULE_DIR ${FF_MODULE_SRC_DIRS})
 endforeach()
 unset(FF_MODULE_SRC_DIRS)
 
+set(VESPERTINE_MODULES version os kernel cpu uptime)
 foreach(FF_MODULE_DIR ${FF_MODULE_DIRS})
     string(TOUPPER "${FF_MODULE_DIR}" FF_MODULE_UPPER)
     option(MODULE_DISABLE_${FF_MODULE_UPPER} "Disable module ${FF_MODULE_DIR}" OFF)
+    if(VESPERTINE AND NOT FF_MODULE_DIR IN_LIST VESPERTINE_MODULES)
+        set(MODULE_DISABLE_${FF_MODULE_UPPER} ON)
+    endif()
 endforeach()
 
 set(BINARY_LINK_TYPE_OPTIONS dlopen dynamic static)
@@ -1381,6 +1388,17 @@ elseif(Haiku)
     else()
         list(APPEND LIBFASTFETCH_SRC src/detection/loadavg/loadavg_nosupport.c)
     endif()
+elseif(VESPERTINE)
+    list(APPEND LIBFASTFETCH_SRC
+        src/common/impl/io_unix.c
+        src/common/impl/FFPlatform_unix.c
+        src/common/impl/binary_linux.c
+        src/common/impl/kmod_nosupport.c
+        src/common/impl/vespertine.c
+        src/detection/libc/libc_nosupport.c
+        src/detection/cpu/cpu_vespertine.c
+        src/detection/uptime/uptime_vespertine.c
+    )
 elseif(GNU)
     list(APPEND LIBFASTFETCH_SRC
         src/common/impl/dbus.c
@@ -2273,6 +2291,11 @@ endif()
 add_executable(fastfetch
     src/fastfetch.c
 )
+if(VESPERTINE)
+    target_compile_options(libfastfetch PUBLIC -ffunction-sections -fdata-sections)
+    target_link_options(fastfetch PRIVATE -Wl,--gc-sections)
+    target_link_libraries(fastfetch PRIVATE "${VESPERTINE_ASSETS_ROOT}/System/Libraries/libvespertine.a")
+endif()
 target_compile_definitions(fastfetch
     PRIVATE FASTFETCH_TARGET_BINARY_NAME=fastfetch
 )
