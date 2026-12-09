@@ -11,7 +11,7 @@ static const char* ffDetectPackagesVespertine(uint32_t* installed) {
     const char* error = NULL;
 
     if (vespertine_service_open(
-            "/System/Services/VRegistry", VREG_CONNECT, &session) != VESPERTINE_OK) {
+            "/Services/VRegistry", VREG_CONNECT, &session) != VESPERTINE_OK) {
         return "Could not connect to VReg";
     }
 
