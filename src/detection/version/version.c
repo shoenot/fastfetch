@@ -37,7 +37,7 @@
 
 #if defined(__ANDROID__)
     #define FF_SYSNAME "Android"
-#elif defined(__vespertine__)
+#elif defined(__Vespertine__)
     #define FF_SYSNAME "Vespertine"
 #elif defined(__linux__)
     #define FF_SYSNAME "Linux"

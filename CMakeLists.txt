@@ -44,7 +44,7 @@ elseif("${CMAKE_SYSTEM_NAME}" STREQUAL "GNU")
     set(GNU TRUE CACHE BOOL "..." FORCE)
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Vespertine")
     set(VESPERTINE TRUE)
-    add_compile_definitions(__vespertine__)
+    add_compile_definitions(__Vespertine__)
 elseif(NOT APPLE AND NOT WIN32)
     message(FATAL_ERROR "Unsupported platform: ${CMAKE_SYSTEM_NAME}")
 endif()
@@ -2296,7 +2296,7 @@ add_executable(fastfetch
 if(VESPERTINE)
     target_compile_options(libfastfetch PUBLIC -ffunction-sections -fdata-sections)
     target_link_options(fastfetch PRIVATE -Wl,--gc-sections)
-    target_link_libraries(fastfetch PRIVATE "${VESPERTINE_ASSETS_ROOT}/System/Libraries/libvespertine.a")
+    target_link_libraries(fastfetch PRIVATE "${VESPERTINE_SYSROOT}/System/Libraries/libvespertine.a")
 endif()
 target_compile_definitions(fastfetch
     PRIVATE FASTFETCH_TARGET_BINARY_NAME=fastfetch

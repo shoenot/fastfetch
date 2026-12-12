@@ -186,7 +186,7 @@ static void getExePath(FFPlatform* platform) {
             break;
         }
     }
-#elif defined(__vespertine__)
+#elif defined(__Vespertine__)
     const size_t exePathLen = 0;
 #endif
     if (exePathLen > 0) {
